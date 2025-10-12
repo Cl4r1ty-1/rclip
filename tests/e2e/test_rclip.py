@@ -49,6 +49,7 @@ def _assert_output_snapshot(images_dir: Path, request: pytest.FixtureRequest, ca
   )
   if not snapshot_path.exists():
     snapshot_path.write_text(snapshot)
+  snapshot = snapshot.lstrip('\ufeff')
   assert snapshot == snapshot_path.read_text(encoding=encoding)
 
 
